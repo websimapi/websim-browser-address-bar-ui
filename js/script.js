@@ -12,6 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     // Clear the address bar visually
     addressInput.value = "";
+    // Clear any existing LLM content
+    llmRender.innerHTML = "";
     // Show loader
     loader.classList.remove("hidden");
 

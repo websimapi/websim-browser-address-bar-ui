@@ -63,50 +63,65 @@ body {
   border-color: #0077ff;
 }
 
-/* Main Content Styles */
-main {
+/* Browser Container Window */
+#browser-container {
+  max-width: 800px;
+  margin: 30px auto;
+  background: #fff;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
   padding: 20px;
 }
 
-.content {
-  max-width: 800px;
-  margin: 20px auto;
-  text-align: center;
+/* Button style for Launch */
+#simulateLoad {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  background-color: #0077ff;
+  color: white;
+  border-radius: 4px;
+  transition: background 0.3s ease;
 }
 
-.content h1 {
-  margin-bottom: 10px;
-}
-
-.content p {
-  margin-bottom: 20px;
+#simulateLoad:hover {
+  background-color: #005bb5;
 }
 
 /* Loader Styles */
 .loader {
-  margin: 30px auto 0;
+  margin: 30px auto;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 60px;
 }
 
 .loader.hidden {
   display: none;
 }
 
-.loader-circle {
+/* Updated loader animation for rotating box */
+.loader-box {
   stroke: #0077ff;
-  stroke-linecap: round;
-  animation: spin 1s linear infinite;
+  stroke-dasharray: 150;
+  stroke-dashoffset: 0;
+  transform-origin: 50% 50%;
+  animation: rotateBox 1.5s linear infinite;
 }
 
-@keyframes spin {
+@keyframes rotateBox {
   0% {
     transform: rotate(0deg);
+    stroke-dashoffset: 150;
+  }
+  50% {
+    transform: rotate(180deg);
+    stroke-dashoffset: 0;
   }
   100% {
     transform: rotate(360deg);
+    stroke-dashoffset: 150;
   }
 }
 
@@ -134,5 +149,15 @@ main {
   
   .url-display input {
     padding: 6px 10px;
+  }
+
+  #browser-container {
+    margin: 20px;
+    padding: 15px;
+  }
+
+  #simulateLoad {
+    font-size: 14px;
+    padding: 8px 16px;
   }
 }
