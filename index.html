@@ -7,9 +7,10 @@
 </head>
 <body>
   <header class="address-bar">
-    <div class="btn back-btn" title="Back">
+    <div class="btn panel-toggle-btn" title="Toggle Side Panel">
       <svg width="24" height="24" viewBox="0 0 24 24">
-        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/>
+        <!-- Using a hamburger icon for side panel toggle -->
+        <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
     <div class="url-display">
@@ -22,10 +23,24 @@
     </div>
   </header>
   
+  <!-- Side Panel for prompt history and version numbers -->
+  <aside id="side-panel">
+    <header>
+      <h2>Prompt History</h2>
+    </header>
+    <div class="side-panel-content">
+      <!-- This is placeholder history content -->
+      <ul id="prompt-history">
+        <li>Version 1.0 - Initial Launch</li>
+        <li>Version 1.1 - Added Side Panel</li>
+      </ul>
+    </div>
+  </aside>
+  
   <main>
     <div id="browser-container">
       <div id="loader" class="loader hidden">
-        <svg width="50" height="50" viewBox="0 0 50 50">
+        <svg width="40" height="40" viewBox="0 0 50 50">
           <rect class="loader-box" x="5" y="5" width="40" height="40" rx="5" ry="5" fill="none" stroke-width="5"></rect>
         </svg>
       </div>

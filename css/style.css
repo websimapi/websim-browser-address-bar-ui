@@ -125,6 +125,47 @@ body {
   text-align: left;
 }
 
+/* Side Panel Styles */
+#side-panel {
+  position: fixed;
+  top: 60px; 
+  left: -250px; 
+  width: 250px;
+  height: calc(100% - 60px);
+  background: #ffffff;
+  border-right: 1px solid #ddd;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+  overflow-y: auto;
+  transition: left 0.3s ease;
+  z-index: 1100;
+  padding: 15px;
+}
+
+#side-panel.open {
+  left: 0;
+}
+
+#side-panel header h2 {
+  font-size: 1.2em;
+  margin-bottom: 10px;
+}
+
+#side-panel .side-panel-content {
+  font-size: 0.95em;
+  color: #555;
+}
+
+#side-panel ul {
+  list-style: none;
+  padding: 0;
+}
+
+#side-panel ul li {
+  margin-bottom: 8px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 4px;
+}
+
 /* Responsive Design */
 @media (max-width: 600px) {
   .address-bar {
