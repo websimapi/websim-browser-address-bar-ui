@@ -2,20 +2,97 @@ document.addEventListener("DOMContentLoaded", () => {
   const simulateLoadBtn = document.getElementById("simulateLoad");
   const loader = document.getElementById("loader");
   const addressInput = document.getElementById("address-input");
+  const llmRender = document.getElementById("llm-render");
 
   simulateLoadBtn.addEventListener("click", () => {
+    const inputText = addressInput.value.trim();
+    if (!inputText) {
+      alert("Please enter some text in the address bar.");
+      return;
+    }
+    // Clear the address bar visually
+    addressInput.value = "";
+    // Show loader
     loader.classList.remove("hidden");
-    // Simulate a loading delay of 2 seconds
-    setTimeout(() => {
+
+    // Prepare prompt for the LLM
+    const prompt = `
+You are given a request to generate web content based on the following input: "${inputText}".
+Please respond with a valid JSON having exactly three keys: "html", "css", and "js". 
+Each key should contain a string with valid code for that component, to be rendered together as a webpage.
+Make sure the HTML, CSS, and JS are coherent when combined.
+
+interface LLMSynthResponse {
+  html: string;
+  css: string;
+  js: string;
+}
+
+Respond in JSON format.
+    `;
+
+    // Call the language model
+    fetch('/api/ai_completion', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+      },
+      body: JSON.stringify({
+        prompt,
+        data: inputText
+      })
+    })
+    .then(response => response.json())
+    .then(data => {
+      // Assume data is in the format: { html: string, css: string, js: string }
+      renderLLMResponse(data);
+    })
+    .catch(error => {
+      console.error("Error fetching AI response:", error);
+      alert("Error fetching content from LLM.");
+    })
+    .finally(() => {
       loader.classList.add("hidden");
-      alert(`Loaded: ${addressInput.value}`);
-    }, 2000);
+    });
   });
 
-  // Optional: Add interaction to simulate updating URL
   addressInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       simulateLoadBtn.click();
     }
   });
+
+  function renderLLMResponse(response) {
+    // Clear previous LLM response if any
+    llmRender.innerHTML = "";
+
+    // Create a container for the rendered content
+    const contentContainer = document.createElement("div");
+    contentContainer.classList.add("llm-content");
+
+    // Inject the HTML content
+    const htmlContainer = document.createElement("div");
+    htmlContainer.innerHTML = response.html;
+    contentContainer.appendChild(htmlContainer);
+
+    // Append CSS as a style element scoped within the rendered container
+    const styleEl = document.createElement("style");
+    styleEl.textContent = response.css;
+    // Append the style to the content container to isolate styles if needed.
+    contentContainer.appendChild(styleEl);
+
+    // Append JS by creating a new script element. 
+    // For safety, wrap in a function to avoid polluting global scope.
+    const scriptEl = document.createElement("script");
+    scriptEl.type = "module";
+    scriptEl.textContent = `
+      (function(){
+        ${response.js}
+      })();
+    `;
+    contentContainer.appendChild(scriptEl);
+
+    llmRender.appendChild(contentContainer);
+  }
 });

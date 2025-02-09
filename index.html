@@ -13,7 +13,7 @@
       </svg>
     </div>
     <div class="url-display">
-      <input type="text" placeholder="Enter URL" id="address-input" value="https://example.com">
+      <input type="text" placeholder="Enter URL" id="address-input">
     </div>
     <div class="btn refresh-btn" title="Refresh">
       <svg width="24" height="24" viewBox="0 0 24 24">
@@ -26,12 +26,13 @@
     <section class="content">
       <h1>Welcome to the Browser UI Simulation</h1>
       <p>This is a responsive, immersive simulation of a browser address bar. Resize the window or open on mobile to see the responsive design in action.</p>
-      <button id="simulateLoad">Simulate Page Load</button>
+      <button id="simulateLoad">Launch</button>
       <div id="loader" class="loader hidden">
         <svg width="50" height="50" viewBox="0 0 50 50">
           <circle class="loader-circle" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
         </svg>
       </div>
+      <div id="llm-render"></div>
     </section>
   </main>
   
