@@ -5,11 +5,18 @@
   padding: 0;
 }
 
+html, body {
+  height: 100%;
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background: #f4f4f4;
   color: #333;
   line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 /* Address Bar Styles */
@@ -24,6 +31,7 @@ body {
   top: 0;
   z-index: 1000;
   height: 60px;
+  flex: 0 0 auto;
 }
 
 .btn {
@@ -55,7 +63,6 @@ body {
   border-radius: 4px;
   outline: none;
   transition: border 0.3s ease;
-  /* Hide text content by setting the color transparent */
   color: transparent;
   text-shadow: 0 0 0 #333;
 }
@@ -65,16 +72,14 @@ body {
 }
 
 /* Browser Container Window */
-/* Container fills available space except the top nav bar */
+/* Container fills all space except the top nav bar */
 #browser-container {
-  max-width: 800px;
-  margin: 0 auto;
-  height: calc(100vh - 60px);
+  flex: 1 1 auto;
+  width: 100%;
   background: #fff;
-  border: 1px solid #ddd;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  padding: 20px;
+  border-top: none;
   overflow: auto;
+  position: relative;
 }
 
 /* Loader Styles */
@@ -137,11 +142,5 @@ body {
   
   .url-display input {
     padding: 6px 10px;
-  }
-
-  #browser-container {
-    margin: 20px;
-    padding: 15px;
-    height: calc(100vh - 60px);
   }
 }
