@@ -67,7 +67,14 @@ Respond in JSON format.
     // Clear previous LLM response if any
     llmRender.innerHTML = "";
 
-    // Create a container for the rendered content
+    // Create a container for the shadow DOM
+    const shadowContainer = document.createElement("div");
+    shadowContainer.classList.add("llm-shadow-container");
+    
+    // Attach Shadow DOM in closed mode to contain LLM content
+    const shadowRoot = shadowContainer.attachShadow({ mode: "closed" });
+
+    // Create a base container inside the shadow root
     const contentContainer = document.createElement("div");
     contentContainer.classList.add("llm-content");
 
@@ -76,14 +83,13 @@ Respond in JSON format.
     htmlContainer.innerHTML = response.html;
     contentContainer.appendChild(htmlContainer);
 
-    // Append CSS as a style element scoped within the rendered container
+    // Append CSS as a style element scoped within the shadow DOM
     const styleEl = document.createElement("style");
     styleEl.textContent = response.css;
-    // Append the style to the content container to isolate styles if needed.
     contentContainer.appendChild(styleEl);
 
-    // Append JS by creating a new script element. 
-    // For safety, wrap in a function to avoid polluting global scope.
+    // Append JS by creating a new script element.
+    // Wrap in a function to avoid leaking variables, executed inside the shadow DOM context.
     const scriptEl = document.createElement("script");
     scriptEl.type = "module";
     scriptEl.textContent = `
@@ -93,6 +99,7 @@ Respond in JSON format.
     `;
     contentContainer.appendChild(scriptEl);
 
-    llmRender.appendChild(contentContainer);
+    shadowRoot.appendChild(contentContainer);
+    llmRender.appendChild(shadowContainer);
   }
 });
