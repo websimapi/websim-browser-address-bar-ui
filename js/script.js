@@ -3,6 +3,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const loader = document.getElementById("loader");
   const llmRender = document.getElementById("llm-render");
 
+  if (!addressInput || !loader || !llmRender) {
+    console.error("One or more required elements (address-input, loader, llm-render) were not found in the DOM.");
+    return;
+  }
+
   // Function to trigger content load based on input text
   function triggerLoad() {
     const inputText = addressInput.value.trim();
@@ -45,18 +50,18 @@ Respond in JSON format.
         data: inputText
       })
     })
-    .then(response => response.json())
-    .then(data => {
-      // Assume data is in the format: { html: string, css: string, js: string }
-      renderLLMResponse(data);
-    })
-    .catch(error => {
-      console.error("Error fetching AI response:", error);
-      alert("Error fetching content from LLM.");
-    })
-    .finally(() => {
-      loader.classList.add("hidden");
-    });
+      .then(response => response.json())
+      .then(data => {
+        // Assume data is in the format: { html: string, css: string, js: string }
+        renderLLMResponse(data);
+      })
+      .catch(error => {
+        console.error("Error fetching AI response:", error);
+        alert("Error fetching content from LLM.");
+      })
+      .finally(() => {
+        loader.classList.add("hidden");
+      });
   }
 
   // Bind Enter key to trigger loading the content
