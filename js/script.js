@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const refreshBtn = document.querySelector(".refresh-btn");
   const panelToggleBtn = document.querySelector(".panel-toggle-btn");
   const sidePanel = document.getElementById("side-panel");
+  const promptHistoryUL = document.getElementById("prompt-history");
 
   if (!addressInput) {
     console.error('Element with id "address-input" not found.');
@@ -30,10 +31,20 @@ document.addEventListener("DOMContentLoaded", () => {
     console.error('Element with id "side-panel" not found.');
     return;
   }
+  if (!promptHistoryUL) {
+    console.error('Element with id "prompt-history" not found.');
+    return;
+  }
 
   panelToggleBtn.addEventListener("click", () => {
     sidePanel.classList.toggle("open");
   });
+
+  function addToPromptHistory(promptText) {
+    const li = document.createElement("li");
+    li.textContent = promptText;
+    promptHistoryUL.appendChild(li);
+  }
 
   function triggerLoad() {
     const inputText = addressInput.value.trim();
@@ -41,6 +52,11 @@ document.addEventListener("DOMContentLoaded", () => {
       alert("Please enter some text in the address bar.");
       return;
     }
+    
+    // Add user prompt to the history panel.
+    addToPromptHistory(inputText);
+
+    // Clear the address bar.
     addressInput.value = "";
     llmRender.innerHTML = "";
     loader.classList.remove("hidden");
