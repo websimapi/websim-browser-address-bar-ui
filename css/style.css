@@ -123,6 +123,7 @@ body {
   border: 1px solid #ddd;
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
   text-align: left;
+  min-height: calc(100% - 60px); /* Fill remaining space */
 }
 
 /* Side Panel Styles */
@@ -164,6 +165,11 @@ body {
   margin-bottom: 8px;
   border-bottom: 1px solid #eee;
   padding-bottom: 4px;
+  cursor: pointer;
+}
+
+#side-panel ul li:hover {
+  background: #f0f0f0;
 }
 
 /* Responsive Design */
