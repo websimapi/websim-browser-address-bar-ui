@@ -23,6 +23,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 1000;
+  height: 60px;
 }
 
 .btn {
@@ -64,29 +65,16 @@ body {
 }
 
 /* Browser Container Window */
+/* Container fills available space except the top nav bar */
 #browser-container {
   max-width: 800px;
-  margin: 30px auto;
+  margin: 0 auto;
+  height: calc(100vh - 60px);
   background: #fff;
   border: 1px solid #ddd;
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
   padding: 20px;
-}
-
-/* Button style for Launch */
-#simulateLoad {
-  padding: 10px 20px;
-  font-size: 16px;
-  cursor: pointer;
-  border: none;
-  background-color: #0077ff;
-  color: white;
-  border-radius: 4px;
-  transition: background 0.3s ease;
-}
-
-#simulateLoad:hover {
-  background-color: #005bb5;
+  overflow: auto;
 }
 
 /* Loader Styles */
@@ -154,10 +142,6 @@ body {
   #browser-container {
     margin: 20px;
     padding: 15px;
-  }
-
-  #simulateLoad {
-    font-size: 14px;
-    padding: 8px 16px;
+    height: calc(100vh - 60px);
   }
 }

@@ -1,10 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const simulateLoadBtn = document.getElementById("simulateLoad");
-  const loader = document.getElementById("loader");
   const addressInput = document.getElementById("address-input");
+  const loader = document.getElementById("loader");
   const llmRender = document.getElementById("llm-render");
 
-  simulateLoadBtn.addEventListener("click", () => {
+  // Function to trigger content load based on input text
+  function triggerLoad() {
     const inputText = addressInput.value.trim();
     if (!inputText) {
       alert("Please enter some text in the address bar.");
@@ -57,11 +57,12 @@ Respond in JSON format.
     .finally(() => {
       loader.classList.add("hidden");
     });
-  });
+  }
 
+  // Bind Enter key to trigger loading the content
   addressInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
-      simulateLoadBtn.click();
+      triggerLoad();
     }
   });
 
