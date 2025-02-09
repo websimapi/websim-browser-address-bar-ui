@@ -1,0 +1,125 @@
+/* General Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: #f4f4f4;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Address Bar Styles */
+.address-bar {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0 5px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.2s ease-in-out;
+}
+
+.btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.url-display {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.url-display input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline: none;
+  transition: border 0.3s ease;
+}
+
+.url-display input:focus {
+  border-color: #0077ff;
+}
+
+/* Main Content Styles */
+main {
+  padding: 20px;
+}
+
+.content {
+  max-width: 800px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.content h1 {
+  margin-bottom: 10px;
+}
+
+.content p {
+  margin-bottom: 20px;
+}
+
+/* Loader Styles */
+.loader {
+  margin: 30px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60px;
+}
+
+.loader.hidden {
+  display: none;
+}
+
+.loader-circle {
+  stroke: #0077ff;
+  stroke-linecap: round;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .address-bar {
+    padding: 8px;
+  }
+  
+  .btn {
+    width: 32px;
+    height: 32px;
+    margin: 0 3px;
+  }
+  
+  .url-display input {
+    padding: 6px 10px;
+  }
+}

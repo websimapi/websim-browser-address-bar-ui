@@ -1,0 +1,41 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browser Address Bar UI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="address-bar">
+    <div class="btn back-btn" title="Back">
+      <svg width="24" height="24" viewBox="0 0 24 24">
+        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="url-display">
+      <input type="text" placeholder="Enter URL" id="address-input" value="https://example.com">
+    </div>
+    <div class="btn refresh-btn" title="Refresh">
+      <svg width="24" height="24" viewBox="0 0 24 24">
+        <path d="M17.65 6.35a7.95 7.95 0 0 0-11.3 0L4 8.7 9.3 14l2.35-2.35a4.5 4.5 0 0 1 6.3 0l0.7 0.7L20 12l-2.35-2.35L17.65 6.35z" fill="currentColor"/>
+      </svg>
+    </div>
+  </header>
+  
+  <main>
+    <section class="content">
+      <h1>Welcome to the Browser UI Simulation</h1>
+      <p>This is a responsive, immersive simulation of a browser address bar. Resize the window or open on mobile to see the responsive design in action.</p>
+      <button id="simulateLoad">Simulate Page Load</button>
+      <div id="loader" class="loader hidden">
+        <svg width="50" height="50" viewBox="0 0 50 50">
+          <circle class="loader-circle" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+        </svg>
+      </div>
+    </section>
+  </main>
+  
+  <script src="js/script.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
