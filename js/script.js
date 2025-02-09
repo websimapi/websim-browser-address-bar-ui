@@ -2,9 +2,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const addressInput = document.getElementById("address-input");
   const loader = document.getElementById("loader");
   const llmRender = document.getElementById("llm-render");
+  const refreshBtn = document.querySelector(".refresh-btn");
 
-  if (!addressInput || !loader || !llmRender) {
-    console.error("One or more required elements (address-input, loader, llm-render) were not found in the DOM.");
+  if (!addressInput || !loader || !llmRender || !refreshBtn) {
+    console.error("One or more required elements (address-input, loader, llm-render, refresh-btn) were not found in the DOM.");
     return;
   }
 
@@ -69,6 +70,11 @@ Respond in JSON format.
     if (e.key === "Enter") {
       triggerLoad();
     }
+  });
+
+  // Bind refresh button click to trigger loading, acting like the Enter key submission
+  refreshBtn.addEventListener("click", () => {
+    triggerLoad();
   });
 
   function renderLLMResponse(response) {
