@@ -4,8 +4,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const llmRender = document.getElementById("llm-render");
   const refreshBtn = document.querySelector(".refresh-btn");
 
-  if (!addressInput || !loader || !llmRender || !refreshBtn) {
-    console.error("One or more required elements (address-input, loader, llm-render, refresh-btn) were not found in the DOM.");
+  // Verify that all required elements exist before binding events
+  if (!addressInput) {
+    console.error('Element with id "address-input" not found.');
+    return;
+  }
+  if (!loader) {
+    console.error('Element with id "loader" not found.');
+    return;
+  }
+  if (!llmRender) {
+    console.error('Element with id "llm-render" not found.');
+    return;
+  }
+  if (!refreshBtn) {
+    console.error('Element with class "refresh-btn" not found.');
     return;
   }
 
@@ -53,8 +66,13 @@ Respond in JSON format.
     })
       .then(response => response.json())
       .then(data => {
-        // Assume data is in the format: { html: string, css: string, js: string }
-        renderLLMResponse(data);
+        // Validate and ensure that properties exist and are strings
+        const safeResponse = {
+          html: typeof data.html === 'string' ? data.html : '',
+          css: typeof data.css === 'string' ? data.css : '',
+          js: typeof data.js === 'string' ? data.js : ''
+        };
+        renderLLMResponse(safeResponse);
       })
       .catch(error => {
         console.error("Error fetching AI response:", error);
@@ -72,7 +90,7 @@ Respond in JSON format.
     }
   });
 
-  // Bind refresh button click to trigger loading, acting like the Enter key submission
+  // Bind refresh button click to trigger loading (acts like Enter key submission)
   refreshBtn.addEventListener("click", () => {
     triggerLoad();
   });
@@ -86,29 +104,39 @@ Respond in JSON format.
     shadowContainer.classList.add("llm-shadow-container");
     
     // Attach Shadow DOM in closed mode to contain LLM content
-    const shadowRoot = shadowContainer.attachShadow({ mode: "closed" });
+    let shadowRoot;
+    try {
+      shadowRoot = shadowContainer.attachShadow({ mode: "closed" });
+    } catch (error) {
+      console.error("Error attaching shadow DOM:", error);
+      return;
+    }
 
     // Create a base container inside the shadow root
     const contentContainer = document.createElement("div");
     contentContainer.classList.add("llm-content");
 
-    // Inject the HTML content
+    // Inject the HTML content safely
     const htmlContainer = document.createElement("div");
-    htmlContainer.innerHTML = response.html;
+    htmlContainer.innerHTML = response.html || "";
     contentContainer.appendChild(htmlContainer);
 
     // Append CSS as a style element scoped within the shadow DOM
     const styleEl = document.createElement("style");
-    styleEl.textContent = response.css;
+    styleEl.textContent = response.css || "";
     contentContainer.appendChild(styleEl);
 
     // Append JS by creating a new script element.
-    // Wrap in a function to avoid leaking variables, executed inside the shadow DOM context.
+    // Wrap in a function to avoid leaking variables, and execute inside the shadow DOM context.
     const scriptEl = document.createElement("script");
     scriptEl.type = "module";
     scriptEl.textContent = `
       (function(){
-        ${response.js}
+        try {
+          ${response.js || ""}
+        } catch (error) {
+          console.error("Error in injected script:", error);
+        }
       })();
     `;
     contentContainer.appendChild(scriptEl);

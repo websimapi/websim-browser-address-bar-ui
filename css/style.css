@@ -72,7 +72,6 @@ body {
 }
 
 /* Browser Container Window */
-/* Container fills all space except the top nav bar */
 #browser-container {
   flex: 1 1 auto;
   width: 100%;
@@ -93,7 +92,6 @@ body {
   display: none;
 }
 
-/* Updated loader animation for rotating box */
 .loader-box {
   stroke: #0077ff;
   stroke-dasharray: 150;
